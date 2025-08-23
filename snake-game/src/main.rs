@@ -2,11 +2,12 @@ use std::env;
 use std::process;
 
 mod help;
+mod snake;
 
-const MAX: i32 = 21;
-const MIN: i32 = 7;
+const MAX: usize = 21;
+const MIN: usize = 7;
 
-fn	get_argument(arg: &str) -> i32
+fn	get_argument(arg: &str) -> usize
 {
 	match arg.parse()
 	{
@@ -41,8 +42,8 @@ fn	main()
 			process::exit(0);
 		}
 
-		let	map_width = get_argument(&argv[1]);
-		let	map_height = get_argument(&argv[2]);
+		let	map_width: usize = get_argument(&argv[1]);
+		let	map_height: usize = get_argument(&argv[2]);
 
 		if map_width > MAX || map_height > MAX 
 			|| map_width < MIN || map_height < MIN
@@ -54,5 +55,12 @@ fn	main()
 			process::exit(1);
 		}
 
+		let mut snake = snake::Snake::new(map_width, map_height);
+
+		snake.routine();
+
+		if snake.fail() == true {
+			process::exit(1);
+		}
 	}
 }
