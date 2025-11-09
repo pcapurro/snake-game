@@ -1,9 +1,10 @@
-// Importation de modules standards
+// Désactiver le warning de compilation (à retirer)
+#![allow(unused)]
 
+// Importation de modules standards
 // Pour les arguments du programme et les variables d'environnement
 use std::env;
 // Pour les fonctions liees au processus
-
 use std::process;
 
 // Inclusion de modules locaux (équivalent de #include ".cpp/.hpp")
@@ -21,10 +22,9 @@ const MIN: usize = 7;
 fn	get_argument(arg: &str) -> usize
 {
 	// Équivalent de switch() en C/C++
-	match arg.parse()
+	match arg.parse::<usize>()
 	{
 		// Conversion en un entier à partir du paramètre arg
-		// Rust déduit le type de retour à partir du contexte
 		Ok(n) => n,
 		Err(_) => 
 		{
@@ -83,8 +83,17 @@ fn	main()
 
 		snake.routine();
 
-		if snake.fail() == true {
+		if snake.is_failed() == true {
 			process::exit(1);
+		}
+		else
+		{
+			if snake.is_win() == true {
+				println!("You won the game!");
+			}
+			else {
+				println!("You lost the game!");
+			}
 		}
 	}
 }
