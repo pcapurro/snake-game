@@ -1,16 +1,30 @@
+// Importation de modules standards
+
+// Pour les arguments du programme et les variables d'environnement
 use std::env;
+// Pour les fonctions liees au processus
+
 use std::process;
 
+// Inclusion de modules locaux (équivalent de #include ".cpp/.hpp")
+// Ces fichiers doivent exister dans le meme dossier et être en .rs
 mod help;
 mod snake;
 
+// Déclaration de macros
+// usize est un entier non signé (équivalent de size_t en C/C++)
 const MAX: usize = 21;
 const MIN: usize = 7;
 
+// 'fn' pour fonction, le type de retour étant défini par '->' (comme en Python)
+// Passage de l'argument en référence (le passage par copie n'existe pas en Rust, sauf avec .clone())
 fn	get_argument(arg: &str) -> usize
 {
+	// Équivalent de switch() en C/C++
 	match arg.parse()
 	{
+		// Conversion en un entier à partir du paramètre arg
+		// Rust déduit le type de retour à partir du contexte
 		Ok(n) => n,
 		Err(_) => 
 		{
@@ -20,14 +34,20 @@ fn	get_argument(arg: &str) -> usize
 			process::exit(2);
 		}
 	}
+
+	// n est renvoyée en cas de réussite car c'est la dernière expression évaluée par le match
 }
 
+// Équivalent de main() en C/C++
 fn	main()
 {
+	// env::args() retourne une reference sur argv[0]
+	// .collect() retourne les arguments en Vec<String> (équivalent vector<string>)
 	let argv: Vec<String> = env::args().collect();
 
-	if argv.len() <= 1 || argv.len() > 3
+	if argv.len() <= 2 || argv.len() > 3
 	{
+		// eprintln!() pour print sur la sortie d'erreur avec un saut de ligne
 		eprintln!("Usage: snake-game [map width] [map height]");
 		eprintln!("Type 'snake-game --help' for more information.");
 
@@ -38,10 +58,12 @@ fn	main()
 		if argv.len() == 2
 			&& (argv[1] == "--help" || argv[1] == "-h")
 		{
+			// help() du module help (help.rs)
 			help::help();
 			process::exit(0);
 		}
 
+		// snake_case, norme en Rust
 		let	map_width: usize = get_argument(&argv[1]);
 		let	map_height: usize = get_argument(&argv[2]);
 
@@ -55,6 +77,8 @@ fn	main()
 			process::exit(1);
 		}
 
+		// Instanciation de la classe Snake depuis le module snake (snake.rs)
+		// Déclaré mutable car les méthodes qui seront appellées modifieront l'instance (ex : routine())
 		let mut snake = snake::Snake::new(map_width, map_height);
 
 		snake.routine();
