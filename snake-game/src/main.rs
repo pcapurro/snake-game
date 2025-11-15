@@ -94,13 +94,4 @@ fn	main()
 	if snake.is_failed() == true {
 		process::exit(1);
 	}
-	else
-	{
-		if snake.is_win() == true {
-			println!("You won the game!");
-		}
-		else {
-			println!("You lost the game!");
-		}
-	}
 }

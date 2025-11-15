@@ -15,8 +15,10 @@ impl Snake
 	// Mot clé 'mut' précisé si la méthode modifie le paramètre
 	pub fn	routine(&mut self)
 	{
+        // Boucle continuant tant que la fenêtre est ouverte
 		while self.get_window().is_open() == true
 		{
+            // Boucle continuant jusqu'à ce que poll_event() retourne None
 			loop
 			{
 				let event_opt = self.get_window().poll_event();
@@ -25,23 +27,11 @@ impl Snake
 					break;
 				}
 
-				let event = event_opt.unwrap();
+                let event = event_opt.unwrap();
 
-				// Équivalent de switch() en C/C++
-				match event
-				{
-					Event::Closed => self.get_window().close(),
+                self.sort(&event);
 
-					// Récupération de la touche pressée dans la variable code
-					// '...' sert à ignorer les autres champs
-					Event::KeyPressed { code, .. }
-						if code == Key::Escape => {
-							self.get_window().close();
-						},
-					
-					// '_' correspond à tous les autres événements
-					_ => {}
-				}
+                // ...
 			}
 
 			self.get_window().clear(Color::BLACK);
