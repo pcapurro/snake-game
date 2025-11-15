@@ -10,7 +10,11 @@ use std::process;
 // Inclusion de modules locaux (équivalent de #include ".cpp/.hpp")
 // Ces fichiers doivent exister dans le meme dossier et être en .rs
 mod help;
-mod snake;
+mod core;
+
+// Importer la structure Snake définie dans core/
+// 'crate' fait référence à la racine du projet
+use crate::core::Snake;
 
 // Déclaration de macros
 // usize est un entier non signé (équivalent de size_t en C/C++)
@@ -38,13 +42,8 @@ fn	get_argument(arg: &str) -> usize
 	// n est renvoyée en cas de réussite car c'est la dernière expression évaluée par le match
 }
 
-// Équivalent de main() en C/C++
-fn	main()
+fn	verify_args(argv: &Vec<String>)
 {
-	// env::args() retourne une reference sur argv[0]
-	// .collect() retourne les arguments en Vec<String> (équivalent vector<string>)
-	let argv: Vec<String> = env::args().collect();
-
 	if argv.len() <= 2 || argv.len() > 3
 	{
 		// eprintln!() pour print sur la sortie d'erreur avec un saut de ligne
@@ -62,38 +61,46 @@ fn	main()
 			help::help();
 			process::exit(0);
 		}
+	}
+}
 
-		// snake_case, norme en Rust
-		let	map_width: usize = get_argument(&argv[1]);
-		let	map_height: usize = get_argument(&argv[2]);
+// Équivalent de main() en C/C++
+fn	main()
+{
+	// env::args() retourne une reference sur argv[0]
+	// .collect() retourne les arguments en Vec<String> (équivalent vector<string>)
+	let argv: Vec<String> = env::args().collect();
 
-		if map_width > MAX || map_height > MAX 
-			|| map_width < MIN || map_height < MIN
-			|| map_width != map_height
-		{
-			eprintln!("Error! Invalid map dimensions (min: {}, max: {})", MIN, MAX);
-			eprintln!("Note: both values must be the same.");
+	verify_args(&argv);
 
-			process::exit(1);
+	// snake_case, norme en Rust
+	let	map_width: usize = get_argument(&argv[1]);
+	let	map_height: usize = get_argument(&argv[2]);
+
+	if map_width > MAX || map_height > MAX 
+		|| map_width < MIN || map_height < MIN
+	{
+		eprintln!("Error! Invalid map dimensions (min: {}, max: {})", MIN, MAX);
+		eprintln!("Note: both values must be the same.");
+		process::exit(1);
+	}
+
+	// Instanciation de la classe Snake depuis le module snake (snake.rs)
+	// Déclaré mutable car les méthodes qui seront appellées modifieront l'instance (ex : routine())
+	let mut snake = Snake::new(map_width, map_height);
+	
+	snake.routine();
+
+	if snake.is_failed() == true {
+		process::exit(1);
+	}
+	else
+	{
+		if snake.is_win() == true {
+			println!("You won the game!");
 		}
-
-		// Instanciation de la classe Snake depuis le module snake (snake.rs)
-		// Déclaré mutable car les méthodes qui seront appellées modifieront l'instance (ex : routine())
-		let mut snake = snake::Snake::new(map_width, map_height);
-
-		snake.routine();
-
-		if snake.is_failed() == true {
-			process::exit(1);
-		}
-		else
-		{
-			if snake.is_win() == true {
-				println!("You won the game!");
-			}
-			else {
-				println!("You lost the game!");
-			}
+		else {
+			println!("You lost the game!");
 		}
 	}
 }
