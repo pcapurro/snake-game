@@ -21,6 +21,9 @@ pub struct Snake
 	// usize est un équivalent de int mais sur 32 bits
 	pub map: Vec<Vec<usize>>,
 
+	pub x: usize,
+	pub y: usize,
+
 	pub direction: usize,
 
 	pub win: bool,
@@ -54,6 +57,9 @@ impl Snake
 			// vec![vec![0; map_width]; map_height] créé un vecteur contenant {map_height} vecteurs
 			// vec![0; map_width] créé un vecteur contenant {map_width} zéros
 			map: vec![vec![VOID; map_width]; map_height],
+
+			x: 0,
+			y: 0,
 
 			direction: RIGHT,
 

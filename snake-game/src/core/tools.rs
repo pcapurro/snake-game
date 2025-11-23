@@ -25,7 +25,7 @@ impl Snake
 		return number;
 	}
 
-	pub fn	count_apples(&mut self) -> usize
+	pub fn	count_element(&mut self, element: usize) -> usize
 	{
 		let mut value: usize = 0;
 
@@ -33,7 +33,7 @@ impl Snake
 		{
 			for k in 0..self.map[i].len()
 			{
-				if (self.map[i][k] == APPLE) {
+				if (self.map[i][k] == element) {
 					value += 1;
 				}
 			}
@@ -68,18 +68,40 @@ impl Snake
 		self.map[x][y] = APPLE;
 	}
 
+	pub fn	remove_tail(&mut self)
+	{
+		let mut x: usize = 0;
+		let mut y: usize = 0;
+
+		let mut value: usize = VOID;
+
+		for i in 0..self.map.len()
+		{
+			for k in 0..self.map[i].len()
+			{
+				if (self.map[i][k] > value)
+				{
+					value = self.map[i][k];
+
+					x = k;
+					y = i;
+				}
+			}
+		}
+
+		self.map[y][x] = VOID;
+	}
+
 	pub fn	add_player(&mut self)
 	{
-		let x = self.map_width / 2;
+		let x: usize = self.map_width / 2;
 		let y = self.map_height / 2;
 
 		self.map[y][x] = HEAD;
 		self.map[y][x - 1] = HEAD + 1;
 		self.map[y][x - 2] = HEAD + 2;
-	}
 
-	pub fn	move_player(&mut self)
-	{
-		// ...
+		self.x = x;
+		self.y = y;
 	}
 }

@@ -14,3 +14,7 @@ pub const RIGHT: usize = 4;
 pub const VOID: usize = 0;
 pub const APPLE: usize = 1;
 pub const HEAD: usize = 2;
+
+// Résultat d'un déplacement
+pub const SUCCESS: usize = 42;
+pub const FAIL: usize = 0;
