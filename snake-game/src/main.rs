@@ -90,8 +90,4 @@ fn	main()
 	let mut snake = Snake::new(map_width, map_height);
 	
 	snake.routine();
-
-	if snake.is_failed() == true {
-		process::exit(1);
-	}
 }

@@ -5,6 +5,9 @@
 use sfml::graphics::{RenderWindow, RenderTarget, Color};
 use sfml::window::{Event, Key, Style};
 
+// Importation de tout le code de core/
+use crate::core::*;
+
 // Équivalent d'une structure en C/C++
 // Même nom que la classe ci-dessous : la structure sert uniquement à définir les variables membres
 pub struct Snake
@@ -15,8 +18,10 @@ pub struct Snake
 	// fenêtre SFML
 	pub window: RenderWindow,
 
-	// i32 est un équivalent de int mais sur 32 bits
-	pub map: Vec<Vec<i32>>,
+	// usize est un équivalent de int mais sur 32 bits
+	pub map: Vec<Vec<usize>>,
+
+	pub direction: usize,
 
 	pub win: bool,
 
@@ -32,7 +37,7 @@ impl Snake
 	{
 		let window = RenderWindow::new
 		(
-			(map_width as u32 * 40, map_height as u32 * 40),
+			((map_width * RATIO) as u32, (map_height * RATIO) as u32),
 			"snake-game",
 			Style::CLOSE,
 			&Default::default(),
@@ -48,7 +53,9 @@ impl Snake
 			// Création d'un vecteur de vecteurs (équivalent de std::vector en C++)
 			// vec![vec![0; map_width]; map_height] créé un vecteur contenant {map_height} vecteurs
 			// vec![0; map_width] créé un vecteur contenant {map_width} zéros
-			map: vec![vec![0; map_width]; map_height],
+			map: vec![vec![VOID; map_width]; map_height],
+
+			direction: RIGHT,
 
 			window: window,
 

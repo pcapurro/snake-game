@@ -1,5 +1,5 @@
-// Importation de la définition de Snake exposée via mod.rs
-use super::Snake;
+// Importation de tout le code de core/
+use crate::core::*;
 
 impl Snake
 {

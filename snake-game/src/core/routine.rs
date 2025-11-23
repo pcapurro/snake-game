@@ -2,19 +2,81 @@
 #![allow(unused)]
 
 // Équivalent de "using namespace []" en C++
-use sfml::graphics::{RenderWindow, RenderTarget, Color};
+use sfml::graphics::{Color, RenderTarget, RenderWindow, Shape};
+use sfml::graphics::{RectangleShape, Transformable, Font, Text};
 use sfml::window::{Event, Key, Style};
+use sfml::system::Vector2f;
 
-// Importation de la définition de Snake exposée via mod.rs
-use super::Snake;
+// Importation de tout le code de core/
+use crate::core::*;
 
 // Équivalent d'une class en C++
 // Même nom que la structure ci-dessus : la classe sert uniquement à définir les méthodes membres
 impl Snake
 {
+    pub fn  draw_map(&mut self)
+    {
+        let mut rect = RectangleShape::new();
+
+        rect.set_size(Vector2f::new((RATIO) as f32,(RATIO) as f32));
+
+        for i in 0..self.map.len()
+        {
+            for k in 0..self.map[i].len()
+            {
+                let pos : usize = self.map[i][k];
+
+                rect.set_fill_color
+                (
+                    match pos
+                    {
+                        APPLE => Color::RED,
+                        HEAD => Color::rgb(95, 124, 0),
+                        VOID => Color::rgb(0, 0, 0),
+                        _ => Color::rgb(155, 202, 0),
+                    }
+                );
+
+                rect.set_position(Vector2f::new((k * RATIO) as f32, (i * RATIO) as f32));
+                self.get_window().draw(&rect);
+            }
+        }
+    }
+
+    pub fn  sort(&mut self, event: &Event)
+    {
+		// Équivalent de switch() en C/C++
+		match event
+		{
+			Event::Closed => self.get_window().close(),
+
+			// Récupération de la touche pressée dans la variable code
+			// '...' sert à ignorer les autres champs
+			Event::KeyPressed { code, .. } => {
+                match *code
+                {
+                    Key::Escape => self.get_window().close(),
+                    
+                    Key::Left   => self.move_left(),
+                    Key::Right  => self.move_right(),
+                    Key::Up     => self.move_up(),
+                    Key::Down   => self.move_down(),
+
+                    _ => {}
+                }
+            }
+			
+			// '_' correspond à tous les autres événements
+			_ => {}
+		}
+    }
+
 	// Mot clé 'mut' précisé si la méthode modifie le paramètre
 	pub fn	routine(&mut self)
 	{
+        self.add_player();
+        self.add_apple();
+
         // Boucle continuant tant que la fenêtre est ouverte
 		while self.get_window().is_open() == true
 		{
@@ -27,14 +89,14 @@ impl Snake
 					break;
 				}
 
-                let event = event_opt.unwrap();
-
-                self.sort(&event);
-
-                // ...
+                self.sort(&event_opt.unwrap());
 			}
 
-			self.get_window().clear(Color::BLACK);
+            // if (self.count_apples() < 1) {
+                // self.add_apple();
+            // }
+
+			self.draw_map();
 			self.get_window().display();
 		}
 	}
