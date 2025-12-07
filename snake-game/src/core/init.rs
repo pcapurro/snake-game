@@ -26,8 +26,11 @@ pub struct Snake
 
 	pub direction: usize,
 
-	pub win: bool,
+	pub apples: usize,
+	pub distance: usize,
+	pub length: usize,
 
+	pub win: bool,
 	pub fail: bool
 }
 
@@ -65,8 +68,11 @@ impl Snake
 
 			window: window,
 
-			win: false,
+			apples: 0,
+			distance: 0,
+			length: RATIO * 3,
 
+			win: false,
 			fail: false
 		}
 	}

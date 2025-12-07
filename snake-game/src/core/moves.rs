@@ -9,7 +9,7 @@ impl Snake
             return;
         }
 
-        println!("Left");
+        // println!("Left");
         self.direction = LEFT;
     }
 
@@ -19,7 +19,7 @@ impl Snake
             return;
         }
 
-        println!("Right");
+        // println!("Right");
         self.direction = RIGHT;
     }
 
@@ -29,7 +29,7 @@ impl Snake
             return;
         }
 
-        println!("Up");
+        // println!("Up");
         self.direction = UP;
     }
 
@@ -39,7 +39,7 @@ impl Snake
             return;
         }
 
-        println!("Down");
+        // println!("Down");
         self.direction = DOWN;
     }
 
@@ -68,7 +68,18 @@ impl Snake
         }
         else
         {
-            self.remove_tail();
+            if (self.map[new_y as usize][new_x as usize] != APPLE) {
+                self.remove_tail();
+            }
+            else
+            {
+                self.apples += 1;
+                self.length += RATIO;
+            }
+            
+            if (self.distance < MAX_DIST) {
+                self.distance += RATIO;
+            }
 
             self.map[self.y][self.x] = HEAD + 1;
 

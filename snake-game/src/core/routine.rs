@@ -75,6 +75,26 @@ impl Snake
         }
     }
 
+    pub fn  display_map(&mut self)
+    {
+		self.draw_map();
+		self.get_window().display();
+    }
+
+    pub fn  display_end(&mut self, value: usize)
+    {
+        match value
+        {
+            SUCCESS => println!("You won the game! 🎉"),
+            FAIL => println!("Game over."),
+            _ => {},
+        }
+
+        println!("Eaten apples: {}", self.apples);
+        println!("Distance: {} px", self.distance);
+        println!("Final length: {} px", self.length);
+    }
+
 	// Mot clé 'mut' précisé si la méthode modifie le paramètre
 	pub fn	routine(&mut self)
 	{
@@ -85,22 +105,14 @@ impl Snake
 		while (self.get_window().is_open() == true
             && self.count_element(VOID) != 0)
 		{
-            thread::sleep(Duration::from_millis(150));
+            if let Some(event) = self.get_window().poll_event() {
+                self.sort(&event);
+            }
 
-            // Boucle continuant jusqu'à ce que poll_event() retourne None
-			loop
-			{
-				let event_opt = self.get_window().poll_event();
-				
-				if (event_opt.is_none() == true) {
-					break;
-				}
-
-                self.sort(&event_opt.unwrap());
-			}
-
-            if (self.move_player() != SUCCESS) {
-                println!("Game over.");
+            if (self.get_window().is_open() == false
+                || self.move_player() != SUCCESS)
+            {
+                self.display_end(FAIL);
                 return;
             }
 
@@ -110,8 +122,10 @@ impl Snake
 
 			self.draw_map();
 			self.get_window().display();
+
+            thread::sleep(Duration::from_millis(200));
 		}
 
-        println!("You won the game! 🎉");
+        self.display_end(SUCCESS);
 	}
 }
